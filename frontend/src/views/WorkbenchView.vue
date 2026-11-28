@@ -86,6 +86,18 @@
       </form>
     </div>
 
+    <ToolsBorrowPanel
+      v-if="meta.key === 'tools_borrow'"
+      :meta="meta"
+      @changed="reload"
+    />
+
+    <RepairOrderToolsPanel
+      v-if="meta.key === 'repair_order'"
+      :rows="rows"
+      @changed="reload"
+    />
+
     <!-- 跨模块数据流联动展示 -->
     <details v-if="dataFlows.length" class="data-flow-panel">
       <summary>
@@ -119,6 +131,8 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import RepairOrderToolsPanel from '@/components/RepairOrderToolsPanel.vue'
+import ToolsBorrowPanel from '@/components/ToolsBorrowPanel.vue'
 import { MODULES } from '@/data/modules'
 import type { EntryRow } from '@/data/types'
 
